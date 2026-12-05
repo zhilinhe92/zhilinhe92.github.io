@@ -1,4 +1,4 @@
-import { createPublicationPreviews } from './preview.js';
+import { createPublicationPreviews } from './preview.js?v=20261205-experiments-first';
 
 const section = document.querySelector('#research');
 const papers = [...section.querySelectorAll('#publication-list .paper')];
