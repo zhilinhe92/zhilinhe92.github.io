@@ -42,12 +42,12 @@ function release(media) {
   media.load();
 }
 
-/** A fixed window alternates the method and complete montage, never individual clips. */
+/** A fixed window shows the complete montage first, then alternates with the method. */
 function createPreview(paper, { resolveUrl, initial, onStateChange, open }) {
   const label = (typeof paper.abbr === 'object' ? paper.abbr.label : paper.abbr) || paper.title;
   const visuals = [
-    paper.method && { item: paper.method, kind: 'Method' },
     paper.montage && { item: paper.montage, kind: isVideo(paper.montage) ? 'Experiments' : 'Results' },
+    paper.method && { item: paper.method, kind: 'Method' },
   ].filter((entry) => entry && resolveUrl(entry.item.src));
   if (!visuals.length) {
     const fallback = typeof paper.preview === 'string' ? { src: paper.preview } : paper.preview;
