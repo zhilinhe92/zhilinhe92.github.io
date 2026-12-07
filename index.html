@@ -80,6 +80,24 @@
     </div>
   </div>
   <div id="publication-list" class="papers">
+    <article class="paper" id="publication-recoverymimic" data-abbr="RecoveryMimic" data-year="2027" data-selected="true" data-topics="Humanoid robotics, Contingent recovery, Task re-entry, World models, Whole-body control" aria-labelledby="title-recoverymimic">
+      <div class="paper-media">
+        <div class="paper-fallback">
+          <a data-visual="montage" href="./assets/publications/gallery/recoverymimic-experiments.mp4" data-width="960" data-height="720" data-alt="RecoveryMimic: a humanoid sidesteps and crouches to avoid two incoming balls, then returns to its task." data-caption="Contingent recovery: sidestep, crouch, and task re-entry under two sequential threats." data-poster="./assets/publications/gallery/recoverymimic-experiments.jpg"><img src="./assets/publications/gallery/recoverymimic-experiments.jpg" alt="RecoveryMimic: a humanoid sidesteps and crouches to avoid two incoming balls, then returns to its task." width="720" height="540" loading="lazy"></a>
+        </div>
+      </div>
+      <div class="paper-info">
+        <h3 id="title-recoverymimic"><a href="https://study-87fbab011b206c.pages.dev/">RecoveryMimic: Contingent Recovery and Task Re-entry through Reference-Level World Models</a></h3>
+        <p class="paper-venue"><em>Submitted to Robotics: Science and Systems (RSS) 2027</em></p>
+        <div class="paper-links" aria-label="Resources for RecoveryMimic">
+          <a href="https://study-87fbab011b206c.pages.dev/">Website</a>
+        </div>
+        <details class="paper-detail" id="abstract-recoverymimic">
+          <summary>Abstract</summary>
+          <p>When threats arrive unpredictably, a humanoid must evade them while completing the remaining stages of its task by the original deadline. A second threat may appear before the robot finishes recovering from the first. Recent whole-body evasion methods handle one threat at a time and return to a fixed station between encounters, neglecting to revise an ongoing recovery while preserving the ability to complete the interrupted task. We propose RecoveryMimic, a model-based framework for contingent recovery and task re-entry above a frozen Whole-Body Controller (WBC). Its safety layer compares task continuation and candidate recoveries by their probability of safe and timely task completion. An external value evaluates nominal continuation, while an internal value accounts for recovery reselection as new threats emerge. To evaluate each candidate, a differentiable reference-level world model predicts the closed-loop response of the robot and its frozen WBC. Through imagined rollouts of this model and simulator-verified corrections, we train a recovery adapter to adjust the pose and timing of human recovery motions.</p>
+        </details>
+      </div>
+    </article>
     <article class="paper" id="publication-he2026mga" data-abbr="MGA" data-year="2026" data-selected="true" data-topics="Contact-rich manipulation, Impedance control, Reinforcement learning, Generative optimization" aria-labelledby="title-he2026mga">
       <div class="paper-media">
         <div class="paper-fallback">
@@ -319,6 +337,7 @@
     <section id="service" class="text-section" aria-labelledby="service-heading">
       <h2 id="service-heading">Review Service</h2>
       <p>In 2026, I reviewed submissions for <a href="https://iclr.cc/Conferences/2027">ICLR 2027</a>, <a href="https://2027.ieee-icra.org/">ICRA 2027</a>, <a href="https://l4dc2027.control.ee.ethz.ch/home">L4DC 2027</a>, and <a href="https://2026.corl.org/">CoRL 2026</a>.</p>
+      <p>Reviewer for <a href="https://roboticsconference.org/">RSS 2027</a> (invited in December 2026).</p>
     </section>
 
     <section id="projects" aria-labelledby="projects-heading">
