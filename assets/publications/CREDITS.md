@@ -9,4 +9,6 @@ The diagrams and 37 simulation and hardware clips are the authors’ research ma
 
 ## RecoveryMimic
 
-The author supplied `two_ball_sidestep_crouch.mp4` and its GIF companion on December 7, 2026 for the RecoveryMimic publication preview. `gallery/recoverymimic-experiments.mp4` is the unmodified MP4; its poster is frame 45 of the supplied GIF, exported as JPEG. The project page linked in the manuscript, <https://study-87fbab011b206c.pages.dev/>, returned HTTP 403 when fetching its media, so the author-provided fallback was used.
+- `gallery/recoverymimic-three-ball.mp4` and its JPEG poster are the unmodified three-ball hero demonstration from the [project website](https://study-87fbab011b206c.pages.dev/), retrieved December 7, 2026: [video](https://study-87fbab011b206c.pages.dev/media/hero.mp4), [poster](https://study-87fbab011b206c.pages.dev/media/hero.jpg).
+- `methods/recoverymimic.png` is a faithful 300 dpi crop of Figure 1, “Overview of RecoveryMimic,” on page 3 of the author-supplied submission PDF. It includes the method architecture and the takeover, recovery-reselection, and task-re-entry sequence; no figure content was redrawn.
+- The earlier `gallery/recoverymimic-experiments.mp4` and its poster came from the author's two-ball attachments. They are retained as unused source assets.
