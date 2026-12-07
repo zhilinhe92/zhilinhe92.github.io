@@ -1,4 +1,4 @@
-const SWITCH_INTERVAL = 3000;
+const FIGURE_DURATION = 3000;
 const isVideo = (item) => item.type === 'video' || /\.(mp4|webm)(?:[?#]|$)/i.test(item.src);
 function node(tag, className, text) {
   const result = document.createElement(tag);
@@ -42,7 +42,7 @@ function release(media) {
   media.load();
 }
 
-/** A fixed window shows the complete montage first, then alternates with the method. */
+/** Play a complete experiment video before showing the method in the same window. */
 function createPreview(paper, { resolveUrl, initial, onStateChange, open }) {
   const label = (typeof paper.abbr === 'object' ? paper.abbr.label : paper.abbr) || paper.title;
   const visuals = [
@@ -119,17 +119,19 @@ function createPreview(paper, { resolveUrl, initial, onStateChange, open }) {
   let hovered = false;
   let pointerFocus = false;
   let destroyed = false;
-  let remaining = SWITCH_INTERVAL;
+  let remaining = FIGURE_DURATION;
   let timer;
   let started = 0;
-  // Keep the video cached while its method figure is shown, so each visit resumes
-  // the montage instead of repeatedly showing only its first three seconds.
+  // Cache media across phases; ordinary pauses retain the current playback position.
   const mediaNodes = visuals.map(({ item }, itemIndex) => {
     const media = makeMedia(item, resolveUrl);
     const time = initial.mediaTimes?.[itemIndex];
     if (isVideo(item) && time > 0) media.addEventListener('loadedmetadata', () => {
       if (!destroyed && Number.isFinite(media.duration)) media.currentTime = Math.min(time, media.duration);
     }, { once: true });
+    if (isVideo(item)) media.addEventListener('ended', () => {
+      if (itemIndex === index) sync();
+    });
     return media;
   });
   const state = () => ({
@@ -149,18 +151,29 @@ function createPreview(paper, { resolveUrl, initial, onStateChange, open }) {
   function sync() {
     if (destroyed) return;
     const canPlay = visible && !mediaPaused && !covered && !document.hidden;
+    const advancing = canPlay && visuals.length > 1 && !holdSelection && !hovered;
+    const current = mediaNodes[index];
+    // Handle a completed video before play() can restart it. If interaction or
+    // visibility delays the transition, keep its last frame until advancing resumes.
+    if (advancing && current.tagName === 'VIDEO' && current.ended) {
+      select((index + 1) % visuals.length);
+      return;
+    }
     mediaNodes.forEach((media, itemIndex) => {
       if (media.tagName !== 'VIDEO') return;
-      if (canPlay && itemIndex === index) media.play().catch(() => {});
+      media.loop = visuals.length === 1 || holdSelection;
+      if (canPlay && itemIndex === index && (!media.ended || media.loop)) media.play().catch(() => {});
       else media.pause();
     });
-    const advancing = canPlay && visuals.length > 1 && !holdSelection && !hovered;
     container.dataset.playing = String(advancing);
     container.dataset.paused = String(mediaPaused);
-    if (advancing && timer === undefined) {
+    // Only still figures use a timer; video loading, buffering and pauses never
+    // consume experiment playback time.
+    const timed = advancing && current.tagName !== 'VIDEO';
+    if (timed && timer === undefined) {
       started = performance.now();
       timer = setTimeout(() => { timer = undefined; select((index + 1) % visuals.length); }, remaining);
-    } else if (!advancing) stopTimer();
+    } else if (!timed) stopTimer();
     const action = (mediaPaused ? 'Play ' : 'Pause ') + label + ' preview';
     toggle.textContent = mediaPaused ? '▷' : 'Ⅱ';
     toggle.setAttribute('aria-label', action);
@@ -169,8 +182,12 @@ function createPreview(paper, { resolveUrl, initial, onStateChange, open }) {
   }
   function select(next, manual = false) {
     stopTimer();
+    // Every automatic return from Method begins a complete experiment replay.
+    if (!manual && next !== index && mediaNodes[next].tagName === 'VIDEO') {
+      mediaNodes[next].currentTime = 0;
+    }
     index = next;
-    remaining = SWITCH_INTERVAL;
+    remaining = FIGURE_DURATION;
     if (manual) holdSelection = true;
     const { kind } = visuals[index];
     // Pause before detaching the old video: at most the visible media may play.
@@ -192,7 +209,7 @@ function createPreview(paper, { resolveUrl, initial, onStateChange, open }) {
   function setPaused(value) {
     stopTimer();
     mediaPaused = value;
-    if (!value) { holdSelection = false; remaining = SWITCH_INTERVAL; }
+    if (!value) { holdSelection = false; remaining = FIGURE_DURATION; }
     remember();
     sync();
   }
@@ -204,7 +221,9 @@ function createPreview(paper, { resolveUrl, initial, onStateChange, open }) {
   container.addEventListener('pointerup', () => { pointerFocus = false; });
   container.addEventListener('pointercancel', () => { pointerFocus = false; });
   container.addEventListener('focusin', (event) => {
-    if (!pointerFocus && !container.contains(event.relatedTarget)) {
+    // Closing the viewer restores focus while it still covers the preview;
+    // this must not turn an automatic cycle into a manual selection.
+    if (!covered && !pointerFocus && !container.contains(event.relatedTarget)) {
       holdSelection = true;
       remember();
       sync();

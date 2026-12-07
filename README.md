@@ -8,6 +8,8 @@ Run `python3 -m http.server 8000` in this folder to preview the site at <http://
 
 When changing the publication preview scripts, update the `?v=` version in both the `research/papers.js` script URL in `index.html` and the `preview.js` import in `research/papers.js`. GitHub Pages caches JavaScript for 10 minutes; both module URLs must change so returning visitors load the new behavior.
 
+Publication previews play the complete experiment video, show the method figure for 3 seconds, then restart the experiment from the beginning. Loading and buffering do not trigger a switch. Pausing or leaving the viewport preserves playback position; hovering holds the current phase, and manually selecting a tab keeps it selected. Papers with only a video loop that video, while papers with only a method figure remain static.
+
 Search engines can crawl the site through `robots.txt` and `sitemap.xml`. The canonical URL is `https://zhilinhe92.github.io/`. To check Google indexing or request a crawl, verify this URL-prefix property in Google Search Console, inspect the homepage URL, and submit `sitemap.xml`. Indexing is controlled by Google and is not immediate or guaranteed.
 
 Keep the `google-site-verification` meta tag in the homepage `<head>` when editing or replacing the template. Google periodically checks this public tag to maintain Search Console ownership verification.
